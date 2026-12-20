@@ -23,9 +23,10 @@
 
 | 类别 | 记录 |
 | --- | --- |
-| 功率档位 | [#51](https://github.com/shengmojiaogexing/godox-firmware-lab/issues/51)：V860II-N (G3) 的 1/1024 与 1.1/1。历史 [#29](https://github.com/shengmojiaogexing/godox-firmware-lab/issues/29) 修复了其他异常，并明确这两档没有实现；保留 #51 追踪。 |
+| 密钥预设 | [#53](https://github.com/shengmojiaogexing/godox-firmware-lab/issues/53)：桌面工坊可手动保存并套用 16-bit SYNC 与 AR 设置。待确认使用的平台、版本，以及是希望启动时自动填入，还是已保存的预设丢失。无需提供密钥。 |
+| 功率档位 | [#51](https://github.com/shengmojiaogexing/godox-firmware-lab/issues/51)：V860II-N (G3) 的 1/1024 与 1.1/1。历史 [#29](https://github.com/shengmojiaogexing/godox-firmware-lab/issues/29) 涉及菜单和旋钮。当前 main 的 `unlock_1024` 默认开启，含 HSS，低于 1/128 显示负补偿。需核对生成版本、选项和实测光量。1.1/1 仍未实现。 |
 | 相机与控制兼容性 | [#50](https://github.com/shengmojiaogexing/godox-firmware-lab/issues/50)：Sony A9 III 全域快门适配；[#13](https://github.com/shengmojiaogexing/godox-firmware-lab/issues/13)：X5 Sony 版的机身控制；[#7](https://github.com/shengmojiaogexing/godox-firmware-lab/issues/7)：更多常亮灯型号。 |
 | 机型支持 | [#12](https://github.com/shengmojiaogexing/godox-firmware-lab/issues/12)：TT685II-O；[#30](https://github.com/shengmojiaogexing/godox-firmware-lab/issues/30)：V1mid S。两者型号和需求不同，分别保留。 |
-| 资料查找 | [#58](https://github.com/shengmojiaogexing/godox-firmware-lab/issues/58)：AD600BM G3 的原厂固件来源询问。不要把其他主板版本或附件当作兼容依据。 |
+| 资料查找 | [#58](https://github.com/shengmojiaogexing/godox-firmware-lab/issues/58)：AD600BM G3 的原厂固件来源询问。当前规格要求 `AD600BM_V1.3.bin`，报告的机内版本为 V1.1，Studio 未配置该型号的下载源。不要把其他主板版本或附件当作兼容依据。 |
 
 更新状态时，优先在原 Issue 留下对应型号、版本和复测结论。没有相同的复现条件和故障证据时，不按重复问题关闭。不要提交原厂固件文件或设备的私密信息。

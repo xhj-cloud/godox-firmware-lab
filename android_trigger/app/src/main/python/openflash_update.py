@@ -30,7 +30,7 @@ UPDATE_BASE = os.environ.get("OPENFLASH_UPDATE_BASE", "https://studio.zero-ai.cl
 CHANNEL = os.environ.get("OPENFLASH_CHANNEL", "stable")
 PLATFORM_WINDOWS = "windows"
 PLATFORM_ANDROID = "android"
-CORE_VERSION_WINDOWS = "9.1.2-r6"
+CORE_VERSION_WINDOWS = "9.1.2-r7"
 CORE_VERSION_ANDROID = "4.4.0"
 
 # 与服务器 /opt/zero-studio/shared/openflash/signing/private.pem 对应的 RSA-2048 公钥
@@ -481,7 +481,7 @@ def _main(argv: list[str] | None = None) -> int:
     import argparse
     ap = argparse.ArgumentParser(description="OpenFlash Studio updater")
     ap.add_argument("--platform", default="windows", choices=["windows", "android"])
-    ap.add_argument("--core", default=os.environ.get("OPENFLASH_CORE_VERSION", "9.1.2-r6"))
+    ap.add_argument("--core", default=os.environ.get("OPENFLASH_CORE_VERSION"))
     ap.add_argument("--root", default="")
     ap.add_argument("--channel", default=CHANNEL)
     ap.add_argument("--check", action="store_true")
@@ -490,6 +490,8 @@ def _main(argv: list[str] | None = None) -> int:
     ap.add_argument("--activate", action="store_true")
     ap.add_argument("--sign", action="store_true", help=argparse.SUPPRESS)
     args = ap.parse_args(argv)
+    if args.core is None:
+        args.core = CORE_VERSION_ANDROID if args.platform == PLATFORM_ANDROID else CORE_VERSION_WINDOWS
     root = args.root or None
     if args.activate:
         print(activate_content(root))

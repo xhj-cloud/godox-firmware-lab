@@ -5,7 +5,7 @@ import unittest
 
 import common
 from devices import ad600bm_g3 as ad, v860iin_g3 as v
-from families import cm0_flash as cm
+from families import cm0_flash as cm, hss_g3
 from unicorn.arm_const import (
     UC_ARM_REG_PC, UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2,
     UC_ARM_REG_R3, UC_ARM_REG_R4, UC_ARM_REG_R5, UC_ARM_REG_SP,
@@ -15,6 +15,34 @@ KEY = 0x6B21
 
 
 class G3MenuTests(unittest.TestCase):
+    def test_nikon_power_codes_without_stock_image(self):
+        # #51: run only the generated routines, with no stock code or hardware.
+        for extended, limit in ((False, 42), (True, 60)):
+            image = bytearray(v.SPEC.image_size)
+            for addr, _, code, _ in hss_g3.patches(b"", extended):
+                start = addr - v.SPEC.base
+                image[start:start + len(code)] = code
+            image = bytes(image)
+
+            def call(addr, value):
+                cpu = cm.run_uc_call(image, addr, regs={UC_ARM_REG_R0: value})
+                return cpu.reg_read(UC_ARM_REG_R0)
+
+            decode = hss_g3._decode(extended)
+            encode = hss_g3._encode(extended)
+            for step in range(31):
+                wire = round(step * 10 / 3)
+                self.assertEqual(call(decode.base, wire), min(2 * step, limit))
+                self.assertEqual(call(encode.base, 2 * step), min(wire, limit * 5 // 3))
+                self.assertEqual(call(decode.labels["multi"], wire), min(2 * step, 42))
+            for addr in (decode.base, encode.base):
+                self.assertEqual(call(addr, 255), 255)
+            if extended:
+                for mode in ("m", "hss"):
+                    addr = hss_g3._drive().labels[mode]
+                    values = [call(addr, ui) for ui in range(44, 61, 2)]
+                    self.assertTrue(all(a > b > 0 for a, b in zip(values, values[1:])), mode)
+
     def test_menu_private_table_and_version(self):
         spec = v.SPEC
         for ar in (True, False):

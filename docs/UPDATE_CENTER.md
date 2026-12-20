@@ -133,7 +133,10 @@
 # 公开接口
 curl -sS https://studio.zero-ai.cloud/openflash/health
 curl -sS 'https://studio.zero-ai.cloud/openflash/api/v1/manifest?platform=windows&core=9.1.2-r6'
-# 客户端（源码）
+# 源码客户端默认使用所选平台的核心版本。--core 可覆盖 OPENFLASH_CORE_VERSION 环境变量。
+python openflash_update.py --platform windows --check
+python openflash_update.py --platform android --check
+# 模拟旧版 Windows 客户端
 python openflash_update.py --platform windows --core 9.1.2-r5 --check
 # 服务端手动同步
 /opt/zero-studio/.venv/bin/python /opt/zero-studio/apps/openflash-update/github_sync.py --once
